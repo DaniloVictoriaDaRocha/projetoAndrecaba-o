@@ -1,0 +1,8 @@
+node_modules/
+catalogo.db
+catalogo.db-wal
+catalogo.db-shm
+public/uploads/*
+!public/uploads/.gitkeep
+.env
+*.log

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel administrativo</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .box {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 14px 0
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: .9rem;
+      margin: 10px 0 4px
+    }
+
+    input[type=text],
+    input[type=url],
+    input[type=number],
+    input[type=password],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--borda);
+      font: inherit;
+      background: #fff;
+      color: #1d1d1d
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px
+    }
+
+    .checks {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 12px 0
+    }
+
+    .checks label {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin: 0
+    }
+
+    button.b {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 900;
+      cursor: pointer;
+      background: var(--verde);
+      color: #fff;
+      min-height: 44px
+    }
+
+    button.b.s {
+      background: transparent;
+      color: var(--texto);
+      border: 2px solid var(--verde)
+    }
+
+    button.b.d {
+      background: #b3261e
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem
+    }
+
+    th,
+    td {
+      padding: 8px;
+      border-bottom: 1px solid var(--borda);
+      text-align: left;
+      vertical-align: middle
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    .thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 6px
+    }
+
+    .stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .stat {
+      flex: 1 1 160px;
+      background: var(--amarelo);
+      color: #1d1d1d;
+      border-radius: 12px;
+      padding: 12px
+    }
+
+    .stat b {
+      font-size: 1.8rem;
+      display: block
+    }
+
+    .msg {
+      color: #b3261e;
+      font-weight: 700;
+      min-height: 1.2em
+    }
+
+    .off {
+      opacity: .55
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center">
+      <h1 style="margin:0">Painel administrativo</h1>
+      <button class="b s" id="sair" hidden style="color:#fff;border-color:#fff">Sair</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="login" class="box" style="max-width:380px;margin:40px auto" hidden>
+      <h2>Entrar</h2>
+      <label for="u">Usuário</label><input type="text" id="u" autocomplete="username">
+      <label for="p">Senha</label><input type="password" id="p" autocomplete="current-password">
+      <p class="msg" id="lmsg"></p>
+      <button class="b" id="entrar">Entrar</button>
+    </section>
+
+    <div id="app" hidden>
+      <section class="box">
+        <h2 style="margin-top:0">Cliques nas ofertas</h2>
+        <div class="stats">
+          <div class="stat"><b id="sTotal">0</b>cliques no total</div>
+          <div class="stat"><b id="sSem">0</b>cliques nos últimos 7 dias</div>
+        </div>
+        <h3>Produtos mais acessados</h3>
+        <div class="scroll">
+          <table id="top"></table>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2 style="margin-top:0" id="fTitulo">Novo produto</h2>
+        <form id="form">
+          <input type="hidden" id="id">
+          <div class="row">
+            <div><label for="name">Nome *</label><input type="text" id="name" required></div>
+            <div><label for="category">Categoria</label><select id="category"></select></div>
+          </div>
+          <label for="description">Descrição</label><textarea id="description" rows="2"></textarea>
+          <div class="row">
+            <div><label for="price">Preço atual (R$) *</label><input type="number" step="0.01" min="0" id="price"
+                required></div>
+            <div><label for="old_price">Preço anterior (R$)</label><input type="number" step="0.01" min="0"
+                id="old_price"></div>
+          </div>
+          <label for="affiliate_url">Link de afiliado *</label><input type="url" id="affiliate_url" required
+            placeholder="https://...">
+          <div class="row">
+            <div><label for="image">Foto (envie um arquivo)</label><input type="file" id="image" accept="image/*"></div>
+            <div><label for="image_url">ou endereço da imagem</label><input type="url" id="image_url"
+                placeholder="https://..."></div>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="featured"> Destaque</label>
+            <label><input type="checkbox" id="on_sale"> Em promoção</label>
+            <label><input type="checkbox" id="active" checked> Ativo</label>
+          </div>
+          <p class="msg" id="fmsg"></p>
+          <button class="b" type="submit">Salvar produto</button>
+          <button class="b s" type="button" id="cancelar">Limpar</button>
+        </form>
+      </section>
+
+      <section class="box">
+        <h2 style="margin-top:0">Produtos</h2>
+        <div class="scroll">
+          <table id="lista"></table>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2 style="margin-top:0">Categorias</h2>
+        <div id="catlist" class="checks"></div>
+        <div style="display:flex;gap:8px"><input type="text" id="newcat" placeholder="Nova categoria"><button class="b"
+            id="addcat">Adicionar</button></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const brl = n => n == null ? '' : Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+    const api = async (url, opt = {}) => {
+      if (opt.body && !(opt.body instanceof FormData)) { opt.headers = { 'Content-Type': 'application/json' }; opt.body = JSON.stringify(opt.body); }
+      const r = await fetch(url, opt); const j = await r.json().catch(() => ({}));
+      if (r.status === 401 && !url.includes('login')) { showLogin(); throw new Error('Sessão expirada'); }
+      if (!r.ok) throw new Error(j.error || 'Erro');
+      return j;
+    };
+    let products = [], cats = [];
+
+    function showLogin() { $('#login').hidden = false; $('#app').hidden = true; $('#sair').hidden = true; }
+    async function start() {
+      try { await api('/api/admin/me'); } catch { return showLogin(); }
+      $('#login').hidden = true; $('#app').hidden = false; $('#sair').hidden = false;
+      await Promise.all([loadCats(), loadProducts(), loadStats()]);
+    }
+    $('#entrar').onclick = async () => {
+      try { await api('/api/admin/login', { method: 'POST', body: { username: $('#u').value, password: $('#p').value } }); $('#p').value = ''; start(); }
+      catch (e) { $('#lmsg').textContent = e.message; }
+    };
+    $('#p').addEventListener('keydown', e => e.key === 'Enter' && $('#entrar').click());
+    $('#sair').onclick = async () => { await api('/api/admin/logout', { method: 'POST' }); showLogin(); };
+
+    async function loadCats() {
+      cats = await (await fetch('/api/categories')).json();
+      $('#category').innerHTML = '<option value="">Sem categoria</option>' + cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+      $('#catlist').innerHTML = cats.map(c => `<span>${esc(c.name)} <button class="b d" data-del="${c.id}" style="padding:2px 8px;min-height:0" aria-label="Excluir ${esc(c.name)}">×</button></span>`).join('');
+    }
+    $('#addcat').onclick = async () => { try { await api('/api/admin/categories', { method: 'POST', body: { name: $('#newcat').value } }); $('#newcat').value = ''; loadCats(); } catch (e) { alert(e.message); } };
+    $('#catlist').onclick = async e => { const id = e.target.dataset.del; if (id && confirm('Excluir esta categoria? Os produtos ficarão sem categoria.')) { await api('/api/admin/categories/' + id, { method: 'DELETE' }); loadCats(); loadProducts(); } };
+
+    async function loadProducts() {
+      products = await api('/api/admin/products');
+      $('#lista').innerHTML = '<tr><th></th><th>Produto</th><th>Preço</th><th>Cliques</th><th>Ações</th></tr>' + products.map(p => `
+    <tr class="${p.active ? '' : 'off'}"><td>${p.image ? `<img class="thumb" src="${esc(p.image)}" alt="">` : ''}</td>
+    <td><b>${esc(p.name)}</b><br><small>${esc(p.category || 'Sem categoria')}${p.featured ? ' · Destaque' : ''}${p.on_sale ? ' · Promoção' : ''}${p.active ? '' : ' · Inativo'}</small></td>
+    <td>R$ ${brl(p.price)}</td><td>${p.clicks}</td>
+    <td style="white-space:nowrap">
+      <button class="b s" data-edit="${p.id}">Editar</button>
+      <button class="b s" data-toggle="${p.id}">${p.active ? 'Desativar' : 'Ativar'}</button>
+      <button class="b d" data-rm="${p.id}">Excluir</button></td></tr>`).join('');
+    }
+    $('#lista').onclick = async e => {
+      const d = e.target.dataset;
+      if (d.edit) { const p = products.find(x => x.id == d.edit); fill(p); window.scrollTo({ top: $('#form').offsetTop - 80, behavior: 'smooth' }); }
+      if (d.toggle) { const p = products.find(x => x.id == d.toggle); await api(`/api/admin/products/${p.id}/active`, { method: 'PATCH', body: { active: !p.active } }); loadProducts(); }
+      if (d.rm && confirm('Excluir este produto e seu histórico de cliques?')) { await api('/api/admin/products/' + d.rm, { method: 'DELETE' }); loadProducts(); loadStats(); }
+    };
+    function fill(p) {
+      $('#fTitulo').textContent = 'Editar produto';
+      $('#id').value = p.id; $('#name').value = p.name; $('#description').value = p.description || '';
+      $('#price').value = p.price; $('#old_price').value = p.old_price ?? ''; $('#affiliate_url').value = p.affiliate_url;
+      $('#category').value = p.category_id ?? ''; $('#image_url').value = ''; $('#image').value = '';
+      $('#featured').checked = !!p.featured; $('#on_sale').checked = !!p.on_sale; $('#active').checked = !!p.active;
+    }
+    function clearForm() { $('#form').reset(); $('#id').value = ''; $('#fTitulo').textContent = 'Novo produto'; $('#fmsg').textContent = ''; }
+    $('#cancelar').onclick = clearForm;
+    $('#form').onsubmit = async e => {
+      e.preventDefault();
+      const fd = new FormData();
+      ['name', 'description', 'price', 'old_price', 'affiliate_url', 'category_id', 'image_url'].forEach(k => fd.append(k, ($('#' + (k === 'category_id' ? 'category' : k)).value)));
+      fd.append('featured', $('#featured').checked ? 1 : 0); fd.append('on_sale', $('#on_sale').checked ? 1 : 0); fd.append('active', $('#active').checked ? 1 : 0);
+      if ($('#image').files[0]) fd.append('image', $('#image').files[0]);
+      const id = $('#id').value;
+      try { await api(id ? '/api/admin/products/' + id : '/api/admin/products', { method: id ? 'PUT' : 'POST', body: fd }); clearForm(); loadProducts(); loadCats(); }
+      catch (err) { $('#fmsg').textContent = err.message; }
+    };
+
+    async function loadStats() {
+      const s = await api('/api/admin/stats');
+      $('#sTotal').textContent = s.total; $('#sSem').textContent = s.last7;
+      $('#top').innerHTML = s.top.length ? '<tr><th>Produto</th><th>Cliques</th></tr>' + s.top.map(t => `<tr><td>${esc(t.name)}</td><td>${t.clicks}</td></tr>`).join('') : '<tr><td>Ainda não há cliques registrados.</td></tr>';
+    }
+    start();
+  </script>
+</body>
+
+</html>
