@@ -273,6 +273,20 @@
       $('#category').value = p.category_id ?? ''; $('#image_url').value = ''; $('#image').value = '';
       $('#featured').checked = !!p.featured; $('#on_sale').checked = !!p.on_sale; $('#active').checked = !!p.active;
     }
+    // reduz a foto (máx. 800px, JPEG) para ocupar pouco espaço no banco
+    function shrink(file) {
+      return new Promise((ok, fail) => {
+        const img = new Image(), url = URL.createObjectURL(file);
+        img.onload = () => {
+          const k = Math.min(1, 800 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(b => { URL.revokeObjectURL(url); b ? ok(b) : fail(new Error('Foto inválida')); }, 'image/jpeg', 0.82);
+        };
+        img.onerror = () => fail(new Error('Não foi possível ler a foto'));
+        img.src = url;
+      });
+    }
     function clearForm() { $('#form').reset(); $('#id').value = ''; $('#fTitulo').textContent = 'Novo produto'; $('#fmsg').textContent = ''; }
     $('#cancelar').onclick = clearForm;
     $('#form').onsubmit = async e => {
@@ -280,7 +294,7 @@
       const fd = new FormData();
       ['name', 'description', 'price', 'old_price', 'affiliate_url', 'category_id', 'image_url'].forEach(k => fd.append(k, ($('#' + (k === 'category_id' ? 'category' : k)).value)));
       fd.append('featured', $('#featured').checked ? 1 : 0); fd.append('on_sale', $('#on_sale').checked ? 1 : 0); fd.append('active', $('#active').checked ? 1 : 0);
-      if ($('#image').files[0]) fd.append('image', $('#image').files[0]);
+      if ($('#image').files[0]) { const small = await shrink($('#image').files[0]); fd.append('image', small, 'foto.jpg'); }
       const id = $('#id').value;
       try { await api(id ? '/api/admin/products/' + id : '/api/admin/products', { method: id ? 'PUT' : 'POST', body: fd }); clearForm(); loadProducts(); loadCats(); }
       catch (err) { $('#fmsg').textContent = err.message; }
