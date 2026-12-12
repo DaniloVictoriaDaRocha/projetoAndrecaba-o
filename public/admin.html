@@ -3,137 +3,10 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>Painel administrativo</title>
   <link rel="stylesheet" href="/style.css">
-  <style>
-    .box {
-      background: var(--branco);
-      border: 1px solid var(--borda);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 14px 0
-    }
-
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: .9rem;
-      margin: 10px 0 4px
-    }
-
-    input[type=text],
-    input[type=url],
-    input[type=number],
-    input[type=password],
-    textarea,
-    select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--borda);
-      font: inherit;
-      background: #fff;
-      color: #1d1d1d
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px
-    }
-
-    .checks {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin: 12px 0
-    }
-
-    .checks label {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      margin: 0
-    }
-
-    button.b {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-weight: 900;
-      cursor: pointer;
-      background: var(--verde);
-      color: #fff;
-      min-height: 44px
-    }
-
-    button.b.s {
-      background: transparent;
-      color: var(--texto);
-      border: 2px solid var(--verde)
-    }
-
-    button.b.d {
-      background: #b3261e
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .92rem
-    }
-
-    th,
-    td {
-      padding: 8px;
-      border-bottom: 1px solid var(--borda);
-      text-align: left;
-      vertical-align: middle
-    }
-
-    .scroll {
-      overflow-x: auto
-    }
-
-    .thumb {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 6px
-    }
-
-    .stats {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap
-    }
-
-    .stat {
-      flex: 1 1 160px;
-      background: var(--amarelo);
-      color: #1d1d1d;
-      border-radius: 12px;
-      padding: 12px
-    }
-
-    .stat b {
-      font-size: 1.8rem;
-      display: block
-    }
-
-    .msg {
-      color: #b3261e;
-      font-weight: 700;
-      min-height: 1.2em
-    }
-
-    .off {
-      opacity: .55
-    }
-  </style>
 </head>
 
 <body>
@@ -146,9 +19,10 @@
 
   <main class="wrap">
     <section id="login" class="box" style="max-width:380px;margin:40px auto" hidden>
-      <h2>Entrar</h2>
+      <h2>Entrar no painel</h2>
       <label for="u">Usuário</label><input type="text" id="u" autocomplete="username">
-      <label for="p">Senha</label><input type="password" id="p" autocomplete="current-password">
+      <label for="p">Senha</label>
+      <div class="pw"><input type="password" id="p" autocomplete="current-password"><button type="button" id="ver" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></div>
       <p class="msg" id="lmsg"></p>
       <button class="b" id="entrar">Entrar</button>
     </section>
@@ -236,9 +110,10 @@
     }
     $('#entrar').onclick = async () => {
       try { await api('/api/admin/login', { method: 'POST', body: { username: $('#u').value, password: $('#p').value } }); $('#p').value = ''; start(); }
-      catch (e) { $('#lmsg').textContent = e.message; }
+      catch (e) { $('#lmsg').textContent = e.message; $('#p').focus(); }
     };
     $('#p').addEventListener('keydown', e => e.key === 'Enter' && $('#entrar').click());
+    $('#ver').onclick = () => { const s = $('#p').type === 'password'; $('#p').type = s ? 'text' : 'password'; $('#ver').textContent = s ? 'Ocultar' : 'Mostrar'; $('#ver').setAttribute('aria-pressed', s); $('#ver').setAttribute('aria-label', s ? 'Ocultar senha' : 'Mostrar senha'); };
     $('#sair').onclick = async () => { await api('/api/admin/logout', { method: 'POST' }); showLogin(); };
 
     async function loadCats() {
