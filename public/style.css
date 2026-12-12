@@ -43,7 +43,7 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased
 }
@@ -702,5 +702,111 @@ button.b {
 @media(max-width:560px) {
   .tag b {
     font-size: 1.4rem
+  }
+}
+
+/* Visual arredondado */
+header {
+  border-bottom: 0;
+  border-radius: 0 0 36px 36px;
+  padding-bottom: 32px;
+  box-shadow: 0 12px 30px rgba(18, 26, 82, .25)
+}
+
+h1 {
+  letter-spacing: -.03em
+}
+
+.sub {
+  font-weight: 500
+}
+
+.bar input,
+.bar select,
+.chk {
+  border-radius: 999px;
+  min-height: 52px;
+  padding: 0 22px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .14)
+}
+
+.bar select {
+  padding-right: 14px
+}
+
+.cats {
+  padding-top: 20px
+}
+
+.cats button {
+  font-weight: 600;
+  padding: 0 20px
+}
+
+.card {
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(20, 24, 50, .06), 0 12px 26px rgba(20, 24, 50, .07)
+}
+
+.card .img {
+  border-radius: 18px
+}
+
+.card.dest {
+  box-shadow: 0 0 0 2px var(--amarelo), 0 14px 30px rgba(255, 122, 26, .2)
+}
+
+.selo {
+  top: 24px;
+  left: 24px;
+  padding: 5px 12px
+}
+
+.btn {
+  border-radius: 999px;
+  padding: 13px;
+  box-shadow: 0 6px 14px rgba(255, 122, 26, .35)
+}
+
+.skel {
+  border-radius: 24px
+}
+
+.box {
+  border-radius: 24px
+}
+
+input[type=text],
+input[type=url],
+input[type=number],
+input[type=password],
+textarea,
+select {
+  border-radius: 12px
+}
+
+button.b,
+.pw button {
+  border-radius: 999px
+}
+
+.stat {
+  border-radius: 20px
+}
+
+@media(max-width:560px) {
+  header {
+    border-radius: 0 0 26px 26px
+  }
+
+  .card {
+    padding: 10px;
+    border-radius: 20px
+  }
+
+  .selo {
+    top: 18px;
+    left: 18px
   }
 }
