@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="loja">
   <header>
     <div class="wrap">
       <h1>Catálogo de Ofertas</h1>
@@ -38,10 +38,10 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let cat = '', timer, seq = 0;
 
-    function card(p, dest) {
+    function card(p, dest, i = 0) {
       const off = p.old_price && p.old_price > p.price ? Math.round((1 - p.price / p.old_price) * 100) : 0;
       const selo = off >= 1 ? `-${off}%` : p.on_sale ? 'OFERTA' : '';
-      return `<article class="card ${dest ? 'dest' : ''}">
+      return `<article class="card ${dest ? 'dest' : ''}" style="--i:${Math.min(i, 12)}">
     ${selo ? `<span class="selo">${selo}</span>` : ''}
     <div class="img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : '<span class="noimg">Sem foto</span>'}</div>
     ${p.category ? `<div class="cat">${esc(p.category)}</div>` : ''}
@@ -68,8 +68,8 @@
       const dest = filtering ? [] : list.filter(p => p.featured);
       const rest = filtering ? list : list.filter(p => !p.featured);
       $('#main').innerHTML =
-        (dest.length ? `<h2 class="sec">Destaques</h2><div class="destaques">${dest.map(p => card(p, true)).join('')}</div>` : '') +
-        (rest.length ? `<h2 class="sec">${dest.length ? 'Mais ofertas' : 'Produtos'}</h2><div class="grid">${rest.map(p => card(p)).join('')}</div>` : '');
+        (dest.length ? `<h2 class="sec">Destaques</h2><div class="destaques">${dest.map((p, i) => card(p, true, i)).join('')}</div>` : '') +
+        (rest.length ? `<h2 class="sec">${dest.length ? 'Mais ofertas' : 'Produtos'}</h2><div class="grid">${rest.map((p, i) => card(p, false, i)).join('')}</div>` : '');
     }
 
     async function loadCats() {

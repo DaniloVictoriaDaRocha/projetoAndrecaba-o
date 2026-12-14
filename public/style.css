@@ -810,3 +810,182 @@ button.b,
     left: 18px
   }
 }
+
+/* Efeitos */
+html {
+  scroll-behavior: smooth
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.97)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes flow {
+
+  0%,
+  100% {
+    background-position: 0 50%
+  }
+
+  50% {
+    background-position: 100% 50%
+  }
+}
+
+@keyframes boia {
+
+  0%,
+  100% {
+    transform: translate(0, 0)
+  }
+
+  50% {
+    transform: translate(24px, 18px)
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(214, 40, 57, .55)
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(214, 40, 57, 0)
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(214, 40, 57, 0)
+  }
+}
+
+@keyframes glow {
+  to {
+    box-shadow: 0 0 0 2px var(--amarelo), 0 16px 36px rgba(255, 122, 26, .42)
+  }
+}
+
+.loja header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--verde-esc), var(--verde), #3a4bc4, var(--verde-esc));
+  background-size: 300% 300%;
+  animation: flow 16s ease infinite
+}
+
+.loja header::before,
+.loja header::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  animation: boia 9s ease-in-out infinite
+}
+
+.loja header::before {
+  width: 260px;
+  height: 260px;
+  right: -60px;
+  top: -110px
+}
+
+.loja header::after {
+  width: 160px;
+  height: 160px;
+  left: 42%;
+  bottom: -90px;
+  animation-delay: -4s
+}
+
+.loja header .wrap {
+  position: relative;
+  z-index: 1
+}
+
+.card {
+  animation: up .6s cubic-bezier(.2, .7, .2, 1) backwards;
+  animation-delay: calc(var(--i, 0)*50ms)
+}
+
+.card.dest {
+  animation: up .6s cubic-bezier(.2, .7, .2, 1) backwards, glow 2.2s ease-in-out .8s infinite alternate;
+  animation-delay: calc(var(--i, 0)*50ms), .8s
+}
+
+.card:hover {
+  transform: translateY(-6px)
+}
+
+.selo {
+  animation: pulse 2.2s infinite
+}
+
+.btn {
+  position: relative;
+  overflow: hidden
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform .7s
+}
+
+.card:hover .btn::before,
+.btn:hover::before {
+  transform: translateX(130%)
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 122, 26, .45)
+}
+
+.cats {
+  background: color-mix(in srgb, var(--fundo) 78%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px)
+}
+
+.cats button:hover {
+  transform: translateY(-2px)
+}
+
+.cats button:active {
+  transform: scale(.95)
+}
+
+.cats button[aria-pressed=true] {
+  box-shadow: 0 6px 14px rgba(30, 42, 120, .35)
+}
+
+.bar input:focus,
+.bar select:focus {
+  box-shadow: 0 0 0 4px rgba(255, 122, 26, .4)
+}
+
+.chk:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px)
+}
+
+@media(max-width:560px) {
+  .card:hover {
+    transform: none
+  }
+
+  .loja header::before {
+    width: 180px;
+    height: 180px
+  }
+}
